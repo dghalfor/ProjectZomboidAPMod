@@ -20,7 +20,7 @@ local function linkWorld(msg)
     getPlayer():addLineChatElement("This world is linked to Archipelago slot " .. wd.slot .. " (seed " .. tostring(wd.seed) .. ")")
     return false
 end
- 
+
 local function handle(msg)
     if msg == "AP_QUIT" then
         getPlayer():addLineChatElement("AP Client Disconnected. Press HOME to reconnect")
@@ -39,6 +39,11 @@ local function handle(msg)
                 wd.zoneKills[zone] = tonumber(count)
             end
         end
+    elseif string.match(msg, "^STARTZONE:") then
+        -- The zone chosen at generation (Start Location option). Unlocks it, moves the player there the
+        -- first time, and queues a sync that locks every other zone.
+        local ok, info = zones.setStart(msg:sub(11):match("^%s*(.-)%s*$"), getPlayer())
+        print("[AP-DEBUG] startzone -> " .. tostring(ok) .. ", " .. tostring(info)) -- temporary
     elseif string.match(msg, "^AP_RAND_FOOD_") then
         local num = tonumber(string.match(msg, "%d+$"))
         cmds.giveRandomFood(getPlayer(), 1, num)
@@ -61,7 +66,7 @@ local function handle(msg)
     end
     return false
 end
- 
+
 local function recvmsg()
     local file = getFileReader("aptalk.txt", false)
     if file then
@@ -100,10 +105,15 @@ local function recvmsg()
                     return
                 end
             end
+            -- Something asked for a full reconcile (the start zone became known): do it once for the batch.
+            if zones.pendingSync then
+                zones.pendingSync = false
+                zones.sync()
+            end
         end
     end
 end
- 
+
 local function initconn()
     local file = getFileReader("aptalk.txt", true)
     if file then
@@ -136,7 +146,7 @@ local function initconn()
         end
     end
 end
- 
+
 local function tick(tick)
     if lasttick == 0 then
         recvmsg()
@@ -147,7 +157,7 @@ local function tick(tick)
         recvmsg()
     end
 end
- 
+
 function ap.connect()
     if initconn() == -1 then
         return -1
@@ -156,11 +166,11 @@ function ap.connect()
     Events.OnTick.Add(tick)
     return 0
 end
- 
+
 function ap.disconnect()
     cmds.sendmsg("PZ_QUIT")
     ap.is_connected = 0
     Events.OnTick.Remove(tick)
 end
- 
+
 return ap

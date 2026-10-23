@@ -31,16 +31,33 @@ M.DEFS = {
     DixieHighway = { title = "Dixie Highway", points = { {12365,4584,13551,6689},{13551,6368,16125,6689} } },
     CrossroadsMall = { title = "Crossroads Mall", points = { {13551,4584,15718,6368} } },
     LouisvilleOutskirts = { title = "Louisville Outskirts", points = { {12127,3417,16826,4584},{13966,2030,15085,3417},{15920,2030,16826,3417},{15085,2030,15920,2416} } },
+    -- The gap enclosed by Louisville Outskirts.
+    LouisvilleAirport = { title = "Louisville Airport", points = { {15085,2416,15920,3417} } },
     LouivilleChapelmountDowns = { title = "Louiville - Chapelmount Downs", points = { {11982,2569,12660,3417} } },
     LouivilleStateUniversity = { title = "Louiville State University", points = { {11982,1938,12660,2569} } },
     LouisvilleEvergreenHill = { title = "Louisville - Evergreen Hill", points = { {13424,2333,13966,3417} } },
     IroquoisPark = { title = "Iroquois Park", points = { {12660,2244,13424,3417} } },
     LouisvilleFairgrounds = { title = "Louisville - Fairgrounds", points = { {13424,1795,13966,2333} } },
     LouisvilleGrandOhioMall = { title = "Louisville - Grand Ohio Mall", points = { {13287,1186,14228,1795} } },
-    Inaccessible = { title = "Inaccessible", points = { {14228,1186,14960,2030},{13966,1795,14228,2030} }, noplayers = true },
+    -- Everything that is not inside one of the zones above. The first two rectangles were the
+    -- original Inaccessible area; the rest fill every gap and the outside of the map
+    -- (bounding box -1000,-1000 to 21000,18000). Generated so nothing overlaps a zone.
+    Inaccessible = { title = "Inaccessible", noplayers = true, points = {
+        {14228,1186,14960,2030},{13966,1795,14228,2030},
+        {-1000,-1000,21000,927},{-1000,927,12557,1012},{12637,927,21000,1012},
+        {-1000,1012,12314,1186},{13287,1012,21000,1186},
+        {14960,1186,21000,2030},{-1000,1186,11982,3417},{-1000,3417,12127,4584},
+        {16826,2030,21000,4584},{-1000,4584,12365,5121},{-1000,5121,6324,5165},
+        {-1000,5165,4922,5431},{3330,5431,4922,5489},{15718,4584,21000,6368},
+        {7540,5121,12365,6519},{11263,6519,12365,6562},{16125,6368,21000,6689},
+        {-1000,5431,798,6840},{15718,6689,21000,8526},{-1000,6840,-11,9124},
+        {-1000,9124,-53,11920},{-1000,11920,559,13312},{13047,8526,21000,13618},
+        {-1000,13312,727,14258},{-1000,14258,834,15096},{-1000,15096,3435,16329},
+        {11352,13618,21000,16329},{-1000,16329,21000,18000},
+    } },
     LouisvilleGeneralHospital = { title = "Louisville General Hospital", points = { {12660,1795,13424,2244} } },
     LouisvilleOilRefineries = { title = "Louisville - Oil Refineries", points = { {11982,1186,12314,1938} } },
-    LouisvilleRiverRoad = { title = "Louisville - River Road", points = { {12314,1012,13287,1358} } },
+    LouisvilleRiverRoad = { title = "Louisville - River Road", points = { {12314,1012,13287,1358},{12557,927,12637,1012} } }, -- second rect is a thin strip around "The End" item at (12597, 957)
     LouisvilleKentuckyStatePrison = { title = "Louisville - Kentucky State Prison", points = { {12314,1358,12660,1938} } },
     LouisvilleDowntown = { title = "Louisville - Downtown", points = { {12660,1358,13287,1795} } },
 }

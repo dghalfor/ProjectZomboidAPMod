@@ -18,6 +18,8 @@ M.DEBUG = true
 M.SPAWNS = {
     { key = "muldraugh_north_1", name = "Muldraugh North Cache", x = 10700, y = 9200, z = 0 },
     { key = "muldraugh_south_1", name = "Muldraugh South - Stale Pizza", x = 10605, y = 10114, z = 0 },
+    { key = "louisville_river_road_1", name = "Louisville River Road - The End", x = 12597, y = 957, z = 0}
+    
 }
 
 local SPAWN_POLL_TICKS = 300 -- only unspawned entries are checked, so this is cheap
