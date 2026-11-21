@@ -1,9 +1,6 @@
 local M = {}
 local defs = require("apzonedefs").DEFS
-
--- Gated PhunZones keys, taken from PhunZones.json. Spelling must match exactly,
--- including the existing typos in LouivilleChapelmountDowns / LouivilleStateUniversity.
--- Left out on purpose: "Inaccessible" and the disabled "Coalfieldroad".
+-- Phunzones defs
 M.ZONES = {
     "KY79South", "IrvingtonSouth", "IrvingtonNorth", "IrvingtonSpeedway", "WadsworthLake",
     "EchoCreek", "GunsUnlimited", "Ekron", "KY60", "BrandenburgSouth", "BrandenburgNorth",
@@ -13,23 +10,18 @@ M.ZONES = {
     "CrossroadsMall", "LouisvilleOutskirts", "LouivilleChapelmountDowns", "LouivilleStateUniversity",
     "LouisvilleEvergreenHill", "IroquoisPark", "LouisvilleFairgrounds", "LouisvilleGrandOhioMall",
     "LouisvilleGeneralHospital", "LouisvilleOilRefineries", "LouisvilleRiverRoad",
-    "LouisvilleKentuckyStatePrison", "LouisvilleDowntown",
+    "LouisvilleKentuckyStatePrison", "LouisvilleDowntown", "LouisvilleAirport",
 }
 
--- Always open. Empty on purpose: the start zone is chosen at generation (Start Location option) and
--- the player is given its map as their first item, which unlocks it through M.unlock like any other.
--- Zones left out of the game (Max Regions) never receive a map, so they simply stay locked.
 M.START = {}
 
--- Zone border colour on the PhunZones map (PhunZones.json "mapBorder").
-M.COLOR_LOCKED = "#E53935"   -- red
-M.COLOR_UNLOCKED = "#43A047" -- green
+M.COLOR_LOCKED = "#E53935"
+M.COLOR_UNLOCKED = "#43A047"
 
 local canonical, startSet = {}, {}
 for _, k in ipairs(M.ZONES) do canonical[k:lower()] = k end
 for _, k in ipairs(M.START) do startSet[k] = true end
 
--- Unlocked zones for this save: key -> true. PhunZones.json is only a cache of this.
 local function state() return ModData.getOrCreate("APZones") end
 
 local function isOpen(key) return startSet[key] or state()[key] end

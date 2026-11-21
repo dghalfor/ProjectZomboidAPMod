@@ -105,7 +105,6 @@ local function recvmsg()
                     return
                 end
             end
-            -- Something asked for a full reconcile (the start zone became known): do it once for the batch.
             if zones.pendingSync then
                 zones.pendingSync = false
                 zones.sync()

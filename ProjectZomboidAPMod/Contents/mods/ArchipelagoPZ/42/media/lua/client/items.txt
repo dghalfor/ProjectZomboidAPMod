@@ -1,0 +1,136 @@
+{name= "Kid's Basketball", x = 10919, y = 10128, z = 1}
+{name= "Warehouse Inventory List", x = 12712, y = 2187, z = 0}
+{name= "Spray Paint Can", x = 12783, y = 2111, z = 0}
+{name= "A Cute Kitten", x = 12882, y = 2086, z = 0}
+{name= "Framed Photograph of Grandchildren", x = 13087, y = 2008, z = 0}
+{name= "'World's 2nd Best Lawyer' Coffee Mug", x = 12661, y = 2187, z = 0}
+{ name = "Jar of Sludge", x = 8026, y = 15302, z = 0 }
+{ name = "Mysterious Suitcase", x = 8544, y = 14436, z = 3 }
+{ name = "Martini Glass", x = 13167, y = 1730, z = 0 }
+{ name = "Pneumatic Wheel Gun", x = 969, y = 13012, z = 0 }
+{ name = "Dented Spoon", x = 7627, y = 11863, z = 0 }
+{ name = "Popcorn Bucket", x = 12439, y = 1277, z = 0 }
+{ name = "Tattered Teddy Bear", x = 2890, y = 9054, z = 2 }
+{ name = "Lighthouse Lamp", x = 6331, y = 5208, z = 0 }
+{ name = "Strait Jacket", x = 4069, y = 6522, z = 4 }
+{ name = "Geiger Counter", x = 9975, y = 12628, z = -4 }
+{ name = "Broken Vial", x = 5566, y = 12439, z = -17 }
+{ name = "Strange Diagram", x = 5691, y = 12432, z = -17 }
+{ name = "Picture of Kate and Bob", x = 10744, y = 9412, z = 1 }
+{ name = "Damaged Power Bar", x = 10822, y = 9422, z = 0 }
+{ name = "Chainsaw", x = 10308, y = 9323, z = 0 }
+{ name = "Well-Used Banjo", x = 10764, y = 10552, z = 0 }
+{ name = "Muldraugh Ladies Committee Prize Winning Pie", x = 10755, y = 10187, z = 0 }
+{ name = "MRE", x = 10764, y = 10337, z = 0 }
+{ name = "Drive-in Theater Ticket", x = 8439, y = 12182, z = 0 }
+{ name = "Fire Hose", x = 8154, y = 11736, z = 0 }
+{ name = "Wizard Robe", x = 1764, y = 14781, z = 0 }
+{ name = "Boarding Pass", x = 15421, y = 2873, z = 1 }
+{ name = "Eggshell", x = 3993, y = 10786, z = 0 }
+{name= "Undeveloped Roll of Film", x = 13622, y = 1314, z = 2}
+{name= "The Winchester", x = 12063, y = 6791, z = 0}
+{name= "Open Bible", x = 10755, y = 10164, z = 0}
+{name= "Train Ticket", x = 12576, y = 1296, z = 0}
+{name= "A Hand-Carved Wooden Duck", x = 10205, y = 6797, z = 0}
+{name= "Autographed Steamship Hurricane CD", x = 10972, y = 6774, z = 0}
+{name= "Fireplace Poker", x = 11311, y = 6941, z = 0}
+{name= "A Test Marked A+", x = 11303, y = 6780, z = 1}
+{name= "Stack of Building Blocks", x = 11331, y = 6764, z = 1}
+{name= "Bottle of Blue Hair Dye", x = 11856, y = 6880, z = 0}
+{name= "Cue Ball", x = 11908, y = 6849, z = 0}
+{name= "A Book of Riddles", x = 11888, y = 6879, z = 1}
+{name= "Free Oil Change Coupon", x = 12254, y = 6933, z = 1} 
+{ name = "Discarded Bottle of Water", x = 12055, y = 7391, z = 0 }
+{ name = "Spiffo's Special Sauce Recipe", x = 12712, y = 1620, z = 11 }
+{ name = "Overturned Hazmat Drum", x = 9884, y = 11220, z = 0 }
+{name= "meeting plans", x = 8130, y = 11726, z = 0}
+{name= "fire locker key", x = 8125, y = 11723, z = 1}
+{name= "broken handcuffs", x = 8047, y = 11746, z = 0}
+{name= "stenotype", x = 8067, y = 11643, z = 0}
+{name= "witness list", x = 8057, y = 11643, z = 0}
+{name= "holy sheet music", x = 8116, y = 11511, z = 2}
+{name= "chemistry notes", x = 8356, y = 11610, z = 0}
+{name= "delivery notes", x = 8011, y = 11120, z = 0}
+{name= "stack of film reels", x = 8459, y = 12234, z = 1}
+{ name = "Traction Motor", x = 11661, y = 10018, z = 0 }
+{ name = "Dropped Ice Cream", x = 7116, y = 8978, z = 0 }
+{ name = "Joker Card", x = 7249, y = 8527, z = 1 }
+{ name = "Eight of Hearts", x = 11907, y = 6855, z = 0 }
+{ name = "Police Notice", x = 446, y = 9843, z = 0 }
+{ name = "Jukebox Record", x = 8040, y = 11463, z = 0 }
+{ name = "Worn Drumsticks", x = 2425, y = 5786, z = 0 }
+{ name = "Four of Diamonds", x = 2473, y = 14660, z = 0 }
+{ name = "Six of Spades", x = 8012, y = 11562, z = 0 }
+{ name = "Two of Spades", x = 13955, y = 3136, z = 0 }
+{ name = "Queen of Clubs", x = 10173, y = 12678, z = 0 }
+{ name = "Two of Clubs", x = 5901, y = 5419, z = 0 }
+{ name = "Ten of Hearts", x = 12409, y = 1547, z = 0 }
+{ name = "Ten of Spades", x = 13012, y = 5262, z = 0 }
+{ name = "Red Poker Chip", x = 10617, y = 9222, z = 1 }
+{ name = "Ace of Clubs", x = 6370, y = 5207, z = 0 }
+{ name = "Five of Diamonds", x = 12381, y = 1420, z = 0 }
+{ name = "Ace of Hearts", x = 12667 y = 1155, z = 0 }
+{ name = "Jack of Spades", x = 13613, y = 1621, z = 0 }
+{ name = "Three of Spades", x = 12740, y = 1154, z = 0 }
+{ name = "Four of Spades", x = 12581, y = 1924, z = 0 }
+{ name = "Queen of Diamonds", x = 13185, y = 2971, z = 1 }
+{ name = "Five of Spades", x = 13269, y = 1288, z = 0 }
+{ name = "Four of Hearts", x = 12854, y = 1209, z = 0 }
+{ name = "Round-Bottom Flask", x = 12330 y = 1305, z = 1 }
+{ name = "King of Hearts", x = 12912, y = 1368, z = 0 }
+{ name = "Nine of Hearts", x = 12688, y = 6405, z = 0 }
+{ name = "King of Spades", x = 13050, y = 1375, z = 2 }
+{ name = "Six of Clubs", x = 12418, y = 1327, z = 0 }
+{ name = "Two of Diamonds", x = 12453, y = 1373, z = 0 }
+{ name = "Nine of Spades", x = 6239, y = 5212, z = 1 }
+{ name = "Seven of Diamonds", x = 8502, y = 14441, z = 0 }
+{ name = "Queen of Hearts", x = 12630, y = 1329, z = 0 }
+{ name = "Ace of Diamonds", x = 10767, y = 10551, z = 1 }
+{ name = "King of Clubs", x = 12072, y = 6793, z = 1 }
+{ name = "Three of Diamonds", x = 8050, y = 11466, z = 0 }
+{ name = "Blue Poker Chip", x = 441, y = 9844, z = 2 }
+{ name = "Six of Hearts", x = 440, y = 9848, z = 1 }
+{ name = "Eight of Clubs", x = 2422, y = 5807, z = 0 }
+{ name = "Four of Clubs", x = 10617, y = 9214, z = 1 }
+{ name = "Eight of Diamonds", x = 12332, y = 1312, z = 0 }
+{ name = "Jack of Clubs", x = 2052, y = 5684, z = 1 }
+{ name = "Five of Hearts", x = 6401, y = 5182, z = 0 }
+{ name = "Seven of Spades", x = 13173, y = 1735, z = 0 }
+{ name = "Box of Beef Jerky", x = 3051, y = 14459, z = 0 }
+{ name = "Three of Hearts", x = 7261, y = 8171, z = 0 }
+{ name = "Queen of Spades", x = 882, y = 13090, z = 0 }
+{ name = "Ten of Diamonds", x = 6399, y = 5239, z = 0 }
+{ name = "Five of Clubs", x = 6489, y = 5233, z = 0 }
+{ name = "Jack of Hearts", x = 13183, y = 1287, z = 0 }
+{ name = "Nine of Clubs", x = 13117, y = 1531, z = 0 }
+{ name = "Seven of Clubs", x = 13117, y = 1572, z = 0 }
+{ name = "Six of Diamonds", x = 12620, y = 1369, z = 0 }
+{ name = "King of Diamonds", x = 15490, y = 2856, z = 3 }
+{ name = "Seven of Hearts", x = 8290, y = 11790, z = -1 }
+{ name = "Two of Hearts", x = 1177, y = 5442, z = 0}
+{ name = "Eight of Spades", x = 7776, y = 11917, z = -1}
+{ name = "Nine of Diamonds", x = 6177, y = 6378, z = 0}
+{ name = "Jack of Diamonds", x = 12018, y = 2040, z = 0}
+{ name = "Three of Clubs", x = 13181, y = 1785, z = 0}
+{ name = "Ten of Clubs", x = 1233, y = 7370, z = 0}
+{ name = "Ace of Spades", x = 5557, y = 9663, z = 0}
+{ name = "Lost Luggage", x = 12720, y = 2296, z = 0 }
+{ name = "Science Textbook", x = 2241, y = 14357, z = 0 }
+{ name = "Religion Textbook", x = 12857, y = 4856, z = 0 }
+{ name = "Social Studies Textbook", x = 12328, y = 3244, z = 0 }
+{ name = "Mysterious Textbook", x = 10011, y = 12658, z = 1 }
+{ name = "English Textbook", x = 10624, y = 9961, z = 0 }
+{ name = "Mathematics Textbook", x = 12967, y = 3189, z = 0 }
+{ name = "Spanish Textbook", x = 11354, y = 6769, z = 0 }
+{ name = "Music Textbook", x = 6482, y = 5415, z = 2 }
+{ name = "Sheet Music", x = 6508, y = 5453, z = 2 }
+{ name = "Biology Textbook", x = 2058, y = 6202, z = 0 }
+{ name = "Geography Textbook", x = 13582, y = 2798, z = 0 }
+{ name = "Physics Textbook", x = 8332, y = 11617, z = 0 }
+{ name = "History Textbook", x = 12434, y = 1837, z = 1 }
+{ name = "Chemistry Textbook", x = 13072, y = 1678, z = 0 }
+{ name = "Sociology Textbook", x = 795, y = 9825, z = 1 }
+{ name = "Quantum Mechanics Textbook", x = 12339, y = 2118, z = 1 }
+{ name = "Philosophy Textbook", x = 12351, y = 2133, z = 4 }
+{ name = "1960 Boxing Match Advertisement", x = 13050, y = 1383, z = 0 }
+{ name = "1991 Struck Silver Derby Trophy", x = 12219, y = 2637, z = 0 }

@@ -1,11 +1,3 @@
--- apitems.lua
--- Spawns the Archipelago "check" tokens into the world and turns picking one up into a location check.
---
---   spawn : polled, so it works whether or not the chunk was loaded when the world linked to a slot
---   pickup: wraps ISInventoryTransferAction:transferItem (singleplayer; see the note on transferItem below)
---   send  : "CHECK:<key>" through the existing pztalk.txt bridge (cmds.sendmsg)
---
--- Keys here MUST match ITEM_CHECKS in Locations.py (key column).
 local cmds = require "apcmds"
 
 local M = {}
@@ -13,12 +5,12 @@ local M = {}
 M.TYPE = "PZAP.APCheck"
 M.DEBUG = true
 
--- key, display name, and the square the token is dropped on.
--- PLACEHOLDER COORDINATES: replace with real squares (the tile must exist and be reachable).
+-- key, display name, and the square the item is dropped on.
+-- Todo add the actual items here
 M.SPAWNS = {
     { key = "muldraugh_north_1", name = "Muldraugh North Cache", x = 10700, y = 9200, z = 0 },
     { key = "muldraugh_south_1", name = "Muldraugh South - Stale Pizza", x = 10605, y = 10114, z = 0 },
-    { key = "louisville_river_road_1", name = "Louisville River Road - The End", x = 12597, y = 957, z = 0}
+    { key = "louisville_river_road_1", name = "Louisville - River Road - The End", x = 12597, y = 957, z = 0}
     
 }
 
@@ -111,7 +103,6 @@ local function checkFound(item, container)
     if not key then return end
     local st = states()
     st[key] = st[key] or {}
-    -- Consume the token either way (a re-picked-up token must not linger).
     table.insert(toRemove, { item = item, container = container })
     if st[key].found then return end -- already counted
     st[key].found = true

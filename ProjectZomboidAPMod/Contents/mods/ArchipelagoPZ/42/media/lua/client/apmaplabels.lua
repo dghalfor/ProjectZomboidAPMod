@@ -50,6 +50,7 @@ M.LABELS = {
     { "Louisville Outskirts", 14525, 2723 }, -- LouisvilleOutskirts
     { "Louisville Outskirts", 16373, 2723 }, -- LouisvilleOutskirts
     { "Louisville Outskirts", 15502, 2223 }, -- LouisvilleOutskirts
+    { "Louisville Airport", 15502, 2916 }, -- LouisvilleAirport
     { "Louiville - Chapelmount Downs", 12321, 2993 }, -- LouivilleChapelmountDowns
     { "Louiville State University", 12321, 2253 }, -- LouivilleStateUniversity
     { "Louisville - Evergreen Hill", 13695, 2875 }, -- LouisvilleEvergreenHill
@@ -64,8 +65,9 @@ M.LABELS = {
 }
 
 M.SCALE = 3 -- text size multiplier
-
-local VERSION = 3 -- bump to re-add labels after changing M.LABELS
+M.CHECK_ID = "Checkmark"
+M.CHECK_SCALE = 1
+M.CHECK_COLOR = { 0.1, 0.6, 0.1, 1 } -- green
 
 local function wd()
     return ModData.getOrCreate("PZArchipelago")
@@ -77,11 +79,11 @@ local function getSymbols()
     if not map.mapAPI.getSymbolsAPI then return nil, "mapAPI has no getSymbolsAPI" end
     return map.mapAPI:getSymbolsAPI()
 end
-
+ 
 function M.addLabels()
     local data = wd()
-    if data.mapLabelsVersion == VERSION then return end
-
+    if data.mapLabelsAdded then return end -- once per save
+ 
     local ok, symbols, why = pcall(getSymbols)
     if not ok or not symbols then
         print("[APMAP] symbols API unavailable: " .. tostring(ok and why or symbols))
@@ -91,7 +93,7 @@ function M.addLabels()
         print("[APMAP] symbols API has no addUntranslatedText")
         return
     end
-
+ 
     local before = symbols.getSymbolCount and symbols:getSymbolCount() or 0
     local font = UIFont.Handwritten or UIFont.Medium
     local added = 0
@@ -108,14 +110,25 @@ function M.addLabels()
             print("[APMAP] failed to add '" .. l[1] .. "': " .. tostring(sym))
         end
     end
-
+ 
+    -- Checkmark on all locations
+    local c = M.CHECK_COLOR
+    for _, def in ipairs(items.SPAWNS) do
+        local sym = symbols:addTexture(M.CHECK_ID, def.x, def.y)
+        added = added + 1
+        if sym then
+            if sym.setRGBA then pcall(sym.setRGBA, sym, c[1], c[2], c[3], c[4]) end
+            if sym.setAnchor then pcall(sym.setAnchor, sym, 0.5, 0.5) end
+            if sym.setScale then pcall(sym.setScale, sym, M.CHECK_SCALE) end
+        end
+    end
+ 
     local after = symbols.getSymbolCount and symbols:getSymbolCount() or (before + added)
-    print("[APMAP] added " .. added .. " labels (symbols " .. before .. " -> " .. after .. ")")
     if after > before then
-        data.mapLabelsVersion = VERSION
+        data.mapLabelsAdded = true
     end
 end
-
+ 
 -- The map object only exists once the map has been opened, so add the labels after it first shows.
 local function wrap(name)
     if not ISWorldMap or not ISWorldMap[name] then return end
@@ -127,10 +140,10 @@ local function wrap(name)
     end
     print("[APMAP] hooked ISWorldMap." .. name)
 end
-
+ 
 Events.OnGameStart.Add(function()
     wrap("ShowWorldMap")
     wrap("ToggleWorldMap")
 end)
-
+ 
 return M
