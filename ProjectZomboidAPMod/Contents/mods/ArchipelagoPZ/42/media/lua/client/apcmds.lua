@@ -74,14 +74,17 @@ function cmds.giveRandomCloth(player, minAmount, maxAmount)
 end
 
 function cmds.giveRandomMedic(player, minAmount, maxAmount)
+    
     local allItems = getScriptManager():getAllItems()
     local MedicItems = {}
     for i = 0, allItems:size() - 1 do
         local item = allItems:get(i)
-        if string.upper(tostring(item:getItemType())) == "BASE:MEDICAL" then
+        if tostring(item:getDisplayCategory()) == "FirstAid" then
             table.insert(MedicItems, item:getFullName())
         end
     end
+    local bandage = getScriptManager():getItem("Base.Bandage")
+    print("[APCAT] type=" .. tostring(bandage:getItemType()) .. " displayCat=" .. tostring(bandage:getDisplayCategory()))
     if #MedicItems == 0 then
         print("No Medic items found!")
         return

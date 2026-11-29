@@ -79,7 +79,7 @@ function cmds.giveRandomMedic(player, minAmount, maxAmount)
     local MedicItems = {}
     for i = 0, allItems:size() - 1 do
         local item = allItems:get(i)
-        if item:getTypeString() == "Medical" then
+        if item:getTypeString() == "FirstAid" then
             table.insert(MedicItems, item:getFullName())
         end
     end

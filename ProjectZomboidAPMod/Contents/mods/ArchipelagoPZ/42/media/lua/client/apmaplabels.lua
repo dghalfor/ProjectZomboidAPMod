@@ -1,6 +1,7 @@
 -- apmaplabels.lua
 -- Writes each PhunZones zone's name onto the world map as a map note (once per save).
 -- BEST EFFORT: the B42 world-map symbols API could not be verified. Watch console.txt for [APMAP] lines.
+local items = require "Apitems"
 local M = {}
 
 M.LABELS = {

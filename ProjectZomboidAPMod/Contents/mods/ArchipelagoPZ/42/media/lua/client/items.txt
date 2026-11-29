@@ -69,14 +69,14 @@
 { name = "Red Poker Chip", x = 10617, y = 9222, z = 1 }
 { name = "Ace of Clubs", x = 6370, y = 5207, z = 0 }
 { name = "Five of Diamonds", x = 12381, y = 1420, z = 0 }
-{ name = "Ace of Hearts", x = 12667 y = 1155, z = 0 }
+{ name = "Ace of Hearts", x = 12667, y = 1155, z = 0 }
 { name = "Jack of Spades", x = 13613, y = 1621, z = 0 }
 { name = "Three of Spades", x = 12740, y = 1154, z = 0 }
 { name = "Four of Spades", x = 12581, y = 1924, z = 0 }
 { name = "Queen of Diamonds", x = 13185, y = 2971, z = 1 }
 { name = "Five of Spades", x = 13269, y = 1288, z = 0 }
 { name = "Four of Hearts", x = 12854, y = 1209, z = 0 }
-{ name = "Round-Bottom Flask", x = 12330 y = 1305, z = 1 }
+{ name = "Round-Bottom Flask", x = 12330, y = 1305, z = 1 }
 { name = "King of Hearts", x = 12912, y = 1368, z = 0 }
 { name = "Nine of Hearts", x = 12688, y = 6405, z = 0 }
 { name = "King of Spades", x = 13050, y = 1375, z = 2 }

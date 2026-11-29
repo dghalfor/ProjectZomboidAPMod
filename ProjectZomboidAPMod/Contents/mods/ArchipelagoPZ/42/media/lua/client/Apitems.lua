@@ -5,14 +5,12 @@ local M = {}
 M.TYPE = "PZAP.APCheck"
 M.DEBUG = true
 
--- key, display name, and the square the item is dropped on.
--- Todo add the actual items here
-M.SPAWNS = {
-    { key = "muldraugh_north_1", name = "Muldraugh North Cache", x = 10700, y = 9200, z = 0 },
-    { key = "muldraugh_south_1", name = "Muldraugh South - Stale Pizza", x = 10605, y = 10114, z = 0 },
-    { key = "louisville_river_road_1", name = "Louisville - River Road - The End", x = 12597, y = 957, z = 0}
-    
-}
+-- It is read from the Zomboid/Lua folder, next to pztalk.txt.
+M.ITEMS_FILE = "media/lua/client/items.txt"
+
+-- Filled by M.loadSpawns: { name, x, y, z, key }. An item's name is its identity (key) in the save
+-- and in the CHECK:<name> message, so renaming an item in items.txt makes it a new check.
+M.SPAWNS = {}
 
 local SPAWN_POLL_TICKS = 300 -- only unspawned entries are checked, so this is cheap
 local SEND_POLL_TICKS = 60   -- one CHECK message per poll (pztalk.txt is overwritten, not appended)
@@ -39,6 +37,29 @@ local function warnOnce(id, text)
     if warned[id] then return end
     warned[id] = true
     dbg(text)
+end
+
+---------------------------------------------------------------------------
+-- Loading items.txt
+---------------------------------------------------------------------------
+
+function M.loadSpawns()
+    M.SPAWNS = {}
+
+    local reader = getModFileReader("archipelagoZoboid", M.ITEMS_FILE, false)
+    if not reader then
+        print("[APITEM] " .. M.ITEMS_FILE .. " not found in the Zomboid/Lua folder, no items will spawn")
+        return
+    end
+
+    local line = reader:readLine()
+    while line do
+        local item = loadstring("return " .. line)()
+        table.insert(M.SPAWNS, { key = item.name, name = item.name, x = item.x, y = item.y, z = item.z })
+        line = reader:readLine()
+    end
+    reader:close()
+    dbg("loaded " .. #M.SPAWNS .. " items from " .. M.ITEMS_FILE)
 end
 
 ---------------------------------------------------------------------------
@@ -200,6 +221,7 @@ end
 
 Events.OnGameStart.Add(function()
     M.installHooks() -- at game start so the vanilla timed-action class is certainly loaded
+    M.loadSpawns()
     Events.OnTick.Add(onTick)
     M.spawnPending()
 end)

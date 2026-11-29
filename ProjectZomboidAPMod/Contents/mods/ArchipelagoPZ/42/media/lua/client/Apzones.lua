@@ -81,11 +81,6 @@ M.pendingSync = false
 
 -- Move the player into their start zone the first time the world connects.
 M.TELEPORT_TO_START = true
--- Optional exact spawn point per zone, {x, y, z}. Zones not listed use the middle of their biggest rectangle,
--- which can land inside a building or on water, so override any zone that does.
-M.SPAWN_OVERRIDE = {
-    -- MuldraughNorth = { 10600, 9400, 0 },
-}
 
 local function zoneAt(x, y)
     for _, key in ipairs(M.ZONES) do
@@ -97,10 +92,6 @@ local function zoneAt(x, y)
 end
 
 local function spawnPoint(key)
-    if M.SPAWN_OVERRIDE[key] then
-        local o = M.SPAWN_OVERRIDE[key]
-        return o[1], o[2], o[3] or 0
-    end
     local best, bestArea = nil, -1
     for _, r in ipairs(defs[key].points) do
         local area = (r[3] - r[1]) * (r[4] - r[2])
