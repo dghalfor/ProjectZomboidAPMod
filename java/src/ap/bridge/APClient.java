@@ -637,6 +637,14 @@ public class APClient extends Client {
                     save.lastReceivedItemIndex = lastReceivedItemIndex;
                     scheduleSave();
                     yield null;
+                } else if (name.startsWith("Map of")) {
+                    String mapName = name.substring(7)
+                    APLog.debug("[APClient] -> queuing map unlock: " + mapName);
+                    APEvents.fireMapReceived(mapName);
+                    save.lastReceivedItemIndex = lastReceivedItemIndex;
+                    save.receivedMaps.add(mapName);
+                    scheduleSave();
+                    yield null;
                 }
                 yield null;
             }
@@ -1089,6 +1097,8 @@ public class APClient extends Client {
         int media = sd.media_milestone_count > 0 ? sd.media_milestone_count : sd.vhs_milestone_count;
         statusLine("Media", Math.min(save.watchedVhs.size(), media) + " / " + media);
         statusLine("Magazine items", save.receivedMagazines.size() + " / " + MAG_INDEX.size());
+        //TODO map index
+        statusLine("Map items", save.receivedMaps.size() + " / " + MAG_INDEX.size());
         int tiers = 0;
         for (int t : save.recipeTiers.values()) tiers += t;
         statusLine("Recipe tiers", tiers + " received in " + save.recipeTiers.size() + " categories");
@@ -1332,6 +1342,12 @@ public class APClient extends Client {
                     APEvents.fireItemReceived("AP_PROGRESSIVE_SKILL_" + entry.getKey() + "_" + entry.getValue());
                     queued++;
                 }
+            }
+        }
+        if (save.receivedMaps != null) {
+            for (String map : save.receivedMaps) {
+                APEvents.fireMapReceived(map);
+                queued++;
             }
         }
         APLog.debug("[APClient] Replay queued: " + queued + " entries.");

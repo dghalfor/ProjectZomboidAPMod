@@ -34,6 +34,7 @@ public class APSave {
         public Set<String>                       receivedTraits        = ConcurrentHashMap.newKeySet();
         public Set<String>                       receivedMagazines     = ConcurrentHashMap.newKeySet();
         public Set<String>                       unlockedKinds         = ConcurrentHashMap.newKeySet();
+        public Set<String>                       recievedMaps          = ConcurrentHashMap.newKeySet();
         public int                               elecshutmodif         = 0;
         public int                               watershutmodif        = 0;
         public float                             worldagedays          = 0;
@@ -60,6 +61,7 @@ public class APSave {
             receivedTraits    = copy(receivedTraits);
             receivedMagazines = copy(receivedMagazines);
             unlockedKinds     = copy(unlockedKinds);
+            recievedMaps      = copy(receivedMaps);
         }
 
         private static <K, V> Map<K, V> copy(Map<K, V> from) {

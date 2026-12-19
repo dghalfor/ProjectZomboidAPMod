@@ -8,6 +8,7 @@ public class APEvents {
     public static final String DISCONNECTED       = "OnApDisconnected";
     public static final String CONNECTION_REFUSED = "OnApConnectionRefused";
     public static final String ITEM_RECEIVED      = "OnApItemReceived";
+    public static final String MAP_RECEIVED       = "OnApMapReceived";
     public static final String VICTORY            = "OnApVictory";
     public static final String LITERATURE_READ    = "OnApLiteratureRead";
 
@@ -17,6 +18,7 @@ public class APEvents {
         LuaEventManager.AddEvent(DISCONNECTED);
         LuaEventManager.AddEvent(CONNECTION_REFUSED);
         LuaEventManager.AddEvent(ITEM_RECEIVED);
+        LuaEventManager.AddEvent(MAP_RECEIVED);
         LuaEventManager.AddEvent(VICTORY);
         LuaEventManager.AddEvent(LITERATURE_READ);
     }
@@ -50,6 +52,10 @@ public class APEvents {
 
     public static void fireItemReceived(String itemMsg) {
         fire(ITEM_RECEIVED, () -> LuaEventManager.triggerEvent(ITEM_RECEIVED, itemMsg));
+    }
+
+    public static void fireMapReceived(String itemMsg) {
+        fire(MAP_RECEIVED, () -> LuaEventManager.triggerEvent(MAP_RECEIVED, itemMsg));
     }
 
     public static void fireVictory() {
