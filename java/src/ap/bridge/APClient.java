@@ -31,6 +31,18 @@ public class APClient extends Client {
 
     public static final int LOCATION_BASE       = 20050000;
     public static final int SKILL_LOCATION_BASE = 20051000;
+    public static final int ZONE_LOCATION_BASE  = 20300000;
+    public static final String[] ZONES = {
+        "KY79South", "IrvingtonSouth", "IrvingtonNorth", "IrvingtonSpeedway", "WadsworthLake", "EchoCreek",
+        "GunsUnlimited", "Ekron", "KY60", "BrandenburgSouth", "BrandenburgNorth", "Sanatorium",
+        "WestMapleCountryClub", "RiversideWest", "RiversideEast", "KY163", "DeerheadLake", "FallasLake",
+        "KY60East", "RosewoodPrison", "Rosewood", "MarchRidge", "MuldraughSouth", "MuldraughNorth",
+        "WestPointoutskirts", "WestPoint", "DixieHighway", "CrossroadsMall", "LouisvilleOutskirts",
+        "LouivilleChapelmountDowns", "LouivilleStateUniversity", "LouisvilleEvergreenHill", "IroquoisPark",
+        "LouisvilleFairgrounds", "LouisvilleGrandOhioMall", "LouisvilleGeneralHospital",
+        "LouisvilleOilRefineries", "LouisvilleRiverRoad", "LouisvilleKentuckyStatePrison", "LouisvilleDowntown",
+        "LouisvilleAirport"
+    };
 
     // Same order as the APWorld, IDs depend on it, only append
     public static final String[] SKILLS = {
@@ -44,6 +56,7 @@ public class APClient extends Client {
     };
 
     public static class SlotData {
+        public String  start_zone                  = null;
         public int     enable_kill_goal            = 1;
         public int     enable_skill_goal           = 0;
         public int     enable_book_locations       = 1;
@@ -579,7 +592,13 @@ public class APClient extends Client {
             case "Electricity"   -> { APActions.queueUtilityItem("elec",  true);  yield null; }
             case "Water Shutoff" -> { APActions.queueUtilityItem("water", false); yield null; }
             case "Power Outage"  -> { APActions.queueUtilityItem("elec",  false); yield null; }
-            case "Victory"                   -> null;
+            case "Victory"                   -> {
+                if (!offline && isConnected() && !victorySent.getAndSet(true)) {
+                    setGameState(ClientStatus.CLIENT_GOAL);
+                    APEvents.fireVictory();
+                }
+                yield null;
+            }
             default -> {
                 if (name.startsWith("Unlock ")) {
                     save.unlockedKinds.add(name.substring("Unlock ".length()));
@@ -638,7 +657,7 @@ public class APClient extends Client {
                     scheduleSave();
                     yield null;
                 } else if (name.startsWith("Map of")) {
-                    String mapName = name.substring(7)
+                    String mapName = name.substring(7);
                     APLog.debug("[APClient] -> queuing map unlock: " + mapName);
                     APEvents.fireMapReceived(mapName);
                     save.lastReceivedItemIndex = lastReceivedItemIndex;
@@ -670,6 +689,14 @@ public class APClient extends Client {
                     APLog.log("[APClient] Bad KILLCNT: " + data);
                 }
             }
+        } else if (data.startsWith("ZONEKILL:")) {
+            String[] parts = data.split(":");
+            if (parts.length == 3) {
+                try { handleZoneKills(parts[1].trim(), Integer.parseInt(parts[2].trim())); }
+                catch (NumberFormatException e) { APLog.log("[APClient] Bad ZONEKILL: " + data); }
+            }
+        } else if (data.startsWith("CHECK:")) {
+            handleItemCheck(data.substring(6).trim());
         } else if (data.startsWith("PZ_ADDXP_")) {
             String[] parts = data.substring(9).split("_", 3);
             if (parts.length == 3) {
@@ -719,6 +746,45 @@ public class APClient extends Client {
             }
         }
     }
+
+    private static int zoneIndex(String zone) {
+        for (int i = 0; i < ZONES.length; i++) if (ZONES[i].equals(zone)) return i;
+        return -1;
+    }
+
+    private void handleZoneKills(String zone, int count) {
+        int zi = zoneIndex(zone);
+        if (zi < 0 || count <= 0) return;
+        long base = ZONE_LOCATION_BASE + zi * 1000L;
+        Set<Long> missing = getLocationManager().getMissingLocations();
+        List<Long> ids = new ArrayList<>();
+        for (int k = 1; k <= Math.min(count, 999); k++) if (missing.contains(base + k)) ids.add(base + k);
+        if (!ids.isEmpty()) sendChecks(ids);
+    }
+
+    private void handleItemCheck(String key) {
+        if (key.isEmpty()) return;
+        io.github.archipelagomw.parts.Game g = getDataPackage().getGame(getGame());
+        if (g == null) return;
+        Object v = g.locationNameToId.get("Found: " + key);
+        if (!(v instanceof Number n)) return;
+        long id = n.longValue();
+        if (getLocationManager().getMissingLocations().contains(id)) sendChecks(List.of(id));
+    }
+
+    public String zoneBaseline() {
+        StringBuilder sb = new StringBuilder();
+        Set<Long> checked = getLocationManager().getCheckedLocations();
+        for (int zi = 0; zi < ZONES.length; zi++) {
+            long base = ZONE_LOCATION_BASE + zi * 1000L;
+            int best = 0;
+            for (long id : checked) if (id > base && id < base + 1000) best = Math.max(best, (int) (id - base));
+            if (best > 0) sb.append(sb.length() > 0 ? "," : "").append(ZONES[zi]).append('=').append(best);
+        }
+        return sb.toString();
+    }
+
+    public String startZone() { return sd == null || sd.start_zone == null ? "" : sd.start_zone; }
 
     static final java.util.Map<String, String> BOOK_SKILL_MAP = new java.util.HashMap<>();
     static {
@@ -1097,8 +1163,7 @@ public class APClient extends Client {
         int media = sd.media_milestone_count > 0 ? sd.media_milestone_count : sd.vhs_milestone_count;
         statusLine("Media", Math.min(save.watchedVhs.size(), media) + " / " + media);
         statusLine("Magazine items", save.receivedMagazines.size() + " / " + MAG_INDEX.size());
-        //TODO map index
-        statusLine("Map items", save.receivedMaps.size() + " / " + MAG_INDEX.size());
+        statusLine("Map items", save.receivedMaps.size() + " / " + ZONES.length);
         int tiers = 0;
         for (int t : save.recipeTiers.values()) tiers += t;
         statusLine("Recipe tiers", tiers + " received in " + save.recipeTiers.size() + " categories");

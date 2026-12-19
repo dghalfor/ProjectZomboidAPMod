@@ -102,6 +102,7 @@ final class APOffline {
             ours.utilityWorld = server.utilityWorld;
             ours.receivedTraits.addAll(server.receivedTraits);
             ours.receivedMagazines.addAll(server.receivedMagazines);
+            ours.receivedMaps.addAll(server.receivedMaps);
             ours.unlockedKinds.addAll(server.unlockedKinds);
             ours.lastReceivedItemIndex = server.lastReceivedItemIndex;
         }

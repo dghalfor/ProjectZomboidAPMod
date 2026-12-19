@@ -31,15 +31,10 @@ local function zombieKilled(zombie)
     wd.kills = (wd.kills or 0) + 1
 
     local zone = playerZoneKey(killer)
-    local zoneEntry = ""
     if zone then
         wd.zoneKills = wd.zoneKills or {}
         wd.zoneKills[zone] = (wd.zoneKills[zone] or 0) + 1
-        zoneEntry = ":" .. zone .. "=" .. wd.zoneKills[zone]
-    end
-
-    if require("apclient").is_connected == 1 then
-        cmds.sendmsg("KILLCNT:" .. tostring(wd.kills) .. zoneEntry)
+        apSend("ZONEKILL:" .. zone .. ":" .. tostring(wd.zoneKills[zone]))
     end
 end
 

@@ -27,7 +27,7 @@ local function state() return ModData.getOrCreate("APZones") end
 local function isOpen(key) return startSet[key] or state()[key] end
 
 -- Until this world is linked to an Archipelago slot (first connect), nothing is locked: the start zone
--- isn't known yet, and kills don't count either. Linking happens in apclient.lua.
+-- isn't known yet, and kills don't count either. Linking happens in ApZoneBridge.lua.
 local function linked() return ModData.getOrCreate("PZArchipelago").slot ~= nil end
 
 -- PhunZones.saveChanges merges into its in-memory layer (global ModData "PhunZones") and then
@@ -75,7 +75,7 @@ function M.unlock(name)
     return true, key
 end
 
--- Set when something changed that needs a full reconcile; apclient.lua runs M.sync() once it has
+-- Set when something changed that needs a full reconcile; ApZoneBridge.lua runs M.sync() once it has
 -- finished processing a batch of messages, so zones lock in one go after the start zone is known.
 M.pendingSync = false
 

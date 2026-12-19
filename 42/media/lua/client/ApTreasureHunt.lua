@@ -23,8 +23,7 @@ local function states()
 end
 
 local function log(text)
-    local ui = ApUI and ApUI:getInstance()
-    if ui then ui:addLog(text) end
+    if ApUI and ApUI.addLogGlobal then ApUI.addLogGlobal(text) end
 end
 
 local function dbg(text)
@@ -179,7 +178,8 @@ local wasConnected = false
 -- Locations are idempotent in Archipelago, so every found check is re-sent once per connection.
 -- That covers checks found while disconnected and any message overwritten in pztalk.txt.
 function M.sendPending()
-    local connected = require("apclient").is_connected == 1
+    local st = apState and apState() or "NOT_CONNECTED"
+    local connected = (st == "CONNECTED" or st == "OFFLINE")
     if not connected then
         wasConnected = false
         return
@@ -190,7 +190,7 @@ function M.sendPending()
     end
     for key, s in pairs(states()) do
         if s.found and not sentThisSession[key] then
-            cmds.sendmsg("CHECK:" .. key)
+            apSend("CHECK:" .. key)
             sentThisSession[key] = true
             dbg("sent CHECK:" .. key)
             return -- one per poll

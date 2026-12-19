@@ -248,6 +248,16 @@ public class APBridge {
         return APOverlay.takeLuaRequest();
     }
 
+    @LuaMethod(global = true, name = "apStartZone")
+    public static String startZone() {
+        return client == null ? "" : client.startZone();
+    }
+
+    @LuaMethod(global = true, name = "apZoneBaseline")
+    public static String zoneBaseline() {
+        return client == null ? "" : client.zoneBaseline();
+    }
+
     @LuaMethod(global = true, name = "apState")
     public static String state() {
         return APConsole.state().name();
